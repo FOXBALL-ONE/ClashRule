@@ -1,23 +1,28 @@
 dns:
   enable: true
+  use-hosts: true
   default-nameserver:
-    - system
+    - 119.29.29.29
+    - 223.5.5.5
+    - 223.6.6.6
+    - 114.114.114.114
+    - 8.8.8.8
+    - tls://223.5.5.5
+    - tls://223.6.6.6
+
   nameserver:
-    - system
-  proxy-server-nameserver:
-    - system
-  proxy-server-nameserver-policy:
-    # iKuuu W
-    +.v51124-1.qpon: https://f49f9d9c97823ae927fda62768285793dc7695d2.9fe06a.fyi/dns-query
-    # iKuuu Y
-    +.v51124-3.qpon: https://f49f9d9c97823ae927fda62768285793dc7695d2.9fe06a.fyi/dns-query
-    +.v51124-3a.qpon: https://f49f9d9c97823ae927fda62768285793dc7695d2.9fe06a.fyi/dns-query
-    # iKuuu Z
-    +.v51124-4.qpon: https://f49f9d9c97823ae927fda62768285793dc7695d2.9fe06a.fyi/dns-query
-    # iKuuu A
-    +.v51124-5.qpon: https://f49f9d9c97823ae927fda62768285793dc7695d2.9fe06a.fyi/dns-query
-    # iKuuu S
-    +.v51124-6.qpon: https://f49f9d9c97823ae927fda62768285793dc7695d2.9fe06a.fyi/dns-query
+    - tls://1.1.1.1
+    - tls://8.8.8.8
+  nameserver-policy:
+    +.v51124-6.qpon: tcp://75139e57bcf044549d9e25a10631de61a18141a6.9fe06a.fyi:8080
+    "rule-set:ChinaDomain": tls://223.5.5.5
+    "rule-set:ChinaMedia": tls://223.5.5.5
+    "rule-set:China": tls://223.5.5.5
+  fallback:
+    - tls://223.5.5.5
+  fallback-filter:
+    geoip: true
+  fallback-lazy-query: true
 
 proxy-groups:
   - name: Main
